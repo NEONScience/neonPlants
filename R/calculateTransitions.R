@@ -396,10 +396,6 @@ calculateTransitions <- function(appIndTable,
           (dplyr::lead(.data$stemDiameter) - .data$stemDiameter) / 
           lubridate::time_length(dplyr::lead(.data$estimatedDate) - .data$estimatedDate, unit = "years") > 3.5 ~ TRUE,
         
-        # #   Flags row for any tree when abs(stemDiameter delta) relative to lag() row > 3.5 cm/y 
-        # abs(.data$stemDiameter - dplyr::lag(.data$stemDiameter)) / 
-        #   lubridate::time_length(.data$estimatedDate - dplyr::lag(.data$estimatedDate), unit = "years") > 3.5 ~ TRUE,
-        
         TRUE ~ FALSE
       ),
       
@@ -416,9 +412,6 @@ calculateTransitions <- function(appIndTable,
     dplyr::group_by(.data$individualID) %>%
     dplyr::arrange(.data$year,
                    .by_group = TRUE) %>%
-    
-    # #   Filter to individualIDs recruited at some point and with flagged 10 cm recruitment diameter
-    # dplyr::filter(any(.data$transitionStatus == "recruitment") & any(.data$stemDiameter == 10 & .data$incrementFlag == TRUE)) %>%
     
     #   Keep a group if any record is followed by a recruitment record and has recruitFlag == TRUE
     dplyr::filter(any(dplyr::lead(.data$transitionStatus) == "recruitment" & .data$recruitFlag == TRUE, na.rm = TRUE)) %>%
