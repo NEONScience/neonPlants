@@ -404,16 +404,6 @@ calculateTransitions <- function(appIndTable,
       ),
       
       .after = "stemDiameter")
-    # ) %>%
-    # 
-    # #   Update incrementFlag for recruited individuals to include flagging year prior to recruitment
-    # #--> Note: This flags when assuming a 10 cm recruitment diameter is inappropriate
-    # dplyr::mutate(
-    #   incrementFlag = dplyr::replace_when(
-    #     .data$incrementFlag,
-    #     dplyr::lead(.data$transitionStatus) == "recruitment" & dplyr::lead(.data$incrementFlag) == TRUE ~ TRUE
-    #   )
-    # )
   
   
   
@@ -482,14 +472,6 @@ calculateTransitions <- function(appIndTable,
           abs(dplyr::lead(.data$stemDiameter) - .data$stemDiameter) / 
           lubridate::time_length(dplyr::lead(.data$estimatedDate) - .data$estimatedDate, unit = "years") < 3.5 ~ FALSE
       )
-      
-      # incrementFlag = dplyr::replace_when(
-      #   .data$incrementFlag,
-      #   .data$transitionStatus == "recruitment" & !is.na(dplyr::lag(.data$stemDiameter)) & dplyr::lag(.data$incrementFlag) == FALSE &
-      #     .data$incrementFlag == TRUE & 
-      #     abs(.data$stemDiameter - dplyr::lag(.data$stemDiameter)) / 
-      #     lubridate::time_length(.data$estimatedDate - dplyr::lag(.data$estimatedDate), unit = "years") < 3.5 ~ FALSE
-      # )
     ) %>%
     
     #   Column clean-up
