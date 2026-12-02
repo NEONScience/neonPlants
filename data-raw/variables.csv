@@ -185,7 +185,7 @@ estimateWoodProd,vst_ANPP_indiv,agbIncr_kgyr,kg/yr,Above-ground biomass incremen
 estimateWoodProd,vst_ANPP_indiv,agbIncr_kg,kg,Above-ground biomass increment for an individual relative to a prior sampling event
 estimateWoodProd,vst_ANPP_indiv,agb_kg,kg,Allometrically estimated above-ground biomass for an individual
 estimateWoodProd,vst_ANPP_indiv,recruitFlag,,Indicator that the stemDiameter assumed for the year prior to a recruitment event results in an increment > 3.5 cm/yr
-estimateWoodProd,vst_ANPP_indiv,incrementFlag,,Indicator that the change in stemDiameter for an individual was > 3.5 cm/yr from one sampling event to the next
+estimateWoodProd,vst_ANPP_indiv,incrementFlag,,Indicator that a reported stemDiameter contributes to an increment > 3.5 cm/yr from one sampling event to the next
 estimateWoodProd,vst_ANPP_indiv,estimatedDiamFlag,,"Indicator the stemDiameter was estimated when an individual was recruited, or was interpolated when an individual was missed"
 estimateWoodProd,vst_ANPP_indiv,source,,Literature citation for the allometry assigned to the individual
 estimateWoodProd,vst_ANPP_plot,year,year,Calendar year in which the growing season began
@@ -203,7 +203,7 @@ estimateWoodProd,vst_ANPP_flagged,transitionStatus,,"Indicator of whether an ind
 estimateWoodProd,vst_ANPP_flagged,statusFlag,,Indicator that the transitionStatus for a missed individual was inferred for a given sampling event based consistent status data in prior and subsequent years
 estimateWoodProd,vst_ANPP_flagged,agb_kg,kg,Allometrically estimated above-ground biomass for an individual
 estimateWoodProd,vst_ANPP_flagged,recruitFlag,,Indicator that the stemDiameter assumed for the year prior to a recruitment event results in an increment > 3.5 cm/yr
-estimateWoodProd,vst_ANPP_flagged,incrementFlag,,Indicator that the change in stemDiameter for an individual was > 3.5 cm/yr from one sampling event to the next
+estimateWoodProd,vst_ANPP_flagged,incrementFlag,,Indicator that a reported stemDiameter contributes to an increment > 3.5 cm/yr from one sampling event to the next
 estimateWoodProd,vst_ANPP_flagged,estimatedDiamFlag,,Indicator the stemDiameter was estimated when an individual was recruited.
 estimateWoodProd,vst_ANPP_flagged,source,,Literature citation for the allometry assigned to the individual
 estimateWoodProd,vst_ANPP_missing,year,year,Calendar year in which the growing season began
@@ -213,7 +213,7 @@ estimateWoodProd,vst_ANPP_missing,transitionStatus,,"Indicator of whether an ind
 estimateWoodProd,vst_ANPP_missing,statusFlag,,Indicator that the transitionStatus for a missed individual was inferred for a given sampling event based consistent status data in prior and subsequent years
 estimateWoodProd,vst_ANPP_missing,agb_kg,kg,Allometrically estimated above-ground biomass for an individual
 estimateWoodProd,vst_ANPP_missing,recruitFlag,,Indicator that the stemDiameter assumed for the year prior to a recruitment event results in an increment > 3.5 cm/yr
-estimateWoodProd,vst_ANPP_missing,incrementFlag,,Indicator that the change in stemDiameter for an individual was > 3.5 cm/yr from one sampling event to the next
+estimateWoodProd,vst_ANPP_missing,incrementFlag,,Indicator that a reported stemDiameter contributes to an increment > 3.5 cm/yr from one sampling event to the next
 estimateWoodProd,vst_ANPP_missing,estimatedDiamFlag,,Indicator the stemDiameter was estimated when an individual was recruited.
 estimateWoodProd,vst_ANPP_missing,source,,Literature citation for the allometry assigned to the individual
 estimateAquPercentCover,apc_percentCover,type,,Indicator of whether the percent_cover estimate corresponds to a taxon or substrate class
