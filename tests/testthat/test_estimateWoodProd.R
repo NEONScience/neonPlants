@@ -31,10 +31,10 @@ testInput <- list(vst_mappingandtagging = map,
 
 ### Generate estimateWoodProd outputs with argument defaults ####
 
-woodProdOutputs <- neonPlants::estimateWoodProd(inputDataList = testInput,
-                                                plotSubset = "all",
-                                                flagged = "retain",
-                                                missing = "filter")
+woodProdOutputs <- estimateWoodProd(inputDataList = testInput,
+                                    plotSubset = "all",
+                                    flagged = "retain",
+                                    missing = "filter")
 
 
 
@@ -82,7 +82,7 @@ testthat::test_that(desc = "Output type", {
 testthat::test_that(desc = "Output data frame dimensions for 'vst_ANPP_indiv'", {
 
   testthat::expect_identical(object = ncol(woodProdOutputs$vst_ANPP_indiv),
-                             expected = as.integer(50))
+                             expected = as.integer(51))
 
   testthat::expect_identical(object = nrow(woodProdOutputs$vst_ANPP_indiv),
                              expected = as.integer(5019))
@@ -122,7 +122,7 @@ testthat::test_that(desc = "Output data frame dimensions for 'duplicates'", {
 testthat::test_that(desc = "Output data frame dimensions for 'flagged'", {
 
   testthat::expect_identical(object = ncol(woodProdOutputs$vst_ANPP_flagged),
-                             expected = as.integer(46))
+                             expected = as.integer(47))
 
   testthat::expect_identical(object = nrow(woodProdOutputs$vst_ANPP_flagged),
                              expected = as.integer(190))
@@ -132,7 +132,7 @@ testthat::test_that(desc = "Output data frame dimensions for 'flagged'", {
 testthat::test_that(desc = "Output data frame dimensions for 'missing'", {
 
   testthat::expect_identical(object = ncol(woodProdOutputs$vst_ANPP_missing),
-                             expected = as.integer(46))
+                             expected = as.integer(47))
 
   testthat::expect_identical(object = nrow(woodProdOutputs$vst_ANPP_missing),
                              expected = as.integer(36))
