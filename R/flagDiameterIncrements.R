@@ -54,3 +54,98 @@ flagDiameterIncrements <- function(appIndTable,
   
   appIndTable
 } # end function
+
+
+
+#--> Function above doesn't get the flagging right for NEON.PLA.D01.BART.02781, in that stemDiameter = 22 in 2016 is inappropriately flagged. Code below may be a way to get around this, need to test.
+
+# flag_stem_outliers <- function(df,
+#                                threshold = 3.5,
+#                                value_col = "stemDiameter",
+#                                time_col = "predictedDate",
+#                                flag_col = "incrementFlag",
+#                                combine = c("intersect", "union"),
+#                                max_drop = 2,
+#                                min_keep = 3) {
+#   
+#   combine <- match.arg(combine)
+#   n_rows <- nrow(df)
+#   flags_out <- rep(FALSE, n_rows)
+#   
+#   # Convert time to decimal years so the rate is in cm/year
+#   time_raw <- df[[time_col]]
+#   time_yr <- if (lubridate::is.Date(time_raw) || lubridate::is.POSIXt(time_raw)) {
+#     lubridate::decimal_date(time_raw)
+#   } else {
+#     as.numeric(time_raw)
+#   }
+#   value <- as.numeric(df[[value_col]])
+#   
+#   # Only usable rows take part in the calculations; sort by time
+#   keep_idx <- which(!is.na(time_yr) & !is.na(value))
+#   if (length(keep_idx) < 2) {
+#     df[[flag_col]] <- flags_out
+#     return(df)
+#   }
+#   ord <- keep_idx[order(time_yr[keep_idx])]
+#   t <- time_yr[ord]
+#   v <- value[ord]
+#   m <- length(ord)
+#   
+#   # Stage 1: rate flag. Both endpoints of any steep adjacent increment
+#   dt <- diff(t)
+#   dv <- diff(v)
+#   rate <- ifelse(dt > 0, abs(dv) / dt, NA_real_)
+#   steep <- !is.na(rate) & rate > threshold
+#   flag_rate <- c(FALSE, steep) | c(steep, FALSE)
+#   
+#   # Quick screen: with intersect, no steep rate means no flags, so skip the fit
+#   if (combine == "intersect" && !any(flag_rate)) {
+#     df[[flag_col]] <- flags_out
+#     return(df)
+#   }
+#   
+#   # Stage 2: robust outlier flag using LTS, then a refit on retained points
+#   flag_outlier <- rep(FALSE, m)
+#   if (m > min_keep - 1) {
+#     h <- max(min_keep, m - max_drop)
+#     nsamp <- if (choose(m, h) <= 20000) "exact" else 500
+#     d <- data.frame(t = t, v = v)
+#     
+#     fit <- tryCatch(
+#       robustbase::ltsReg(v ~ t, data = d, h = h, nsamp = nsamp),
+#       error = function(e) NULL
+#     )
+#     
+#     if (!is.null(fit)) {
+#       retained <- which(fit$lts.wt > 0)
+#       if (length(retained) >= 2) {
+#         ols <- stats::lm(v ~ t, data = d[retained, , drop = FALSE])
+#         pred <- stats::predict(ols, newdata = d)
+#         deviation <- abs(v - pred)
+#         
+#         # Distance from each point to its nearest neighbour in time
+#         gap_mat <- abs(outer(t, t, "-"))
+#         diag(gap_mat) <- Inf
+#         nearest_gap <- apply(gap_mat, 1, min)
+#         
+#         tolerance <- threshold * nearest_gap
+#         flag_outlier <- !is.na(deviation) & deviation > tolerance
+#       }
+#     }
+#   }
+#   
+#   # Combine the two stages
+#   flag_sorted <- if (combine == "intersect") {
+#     flag_rate & flag_outlier
+#   } else {
+#     flag_rate | flag_outlier
+#   }
+#   
+#   # Map the flags back to the original row order
+#   flags_out[ord] <- flag_sorted
+#   df[[flag_col]] <- flags_out
+#   df
+# }
+
+
