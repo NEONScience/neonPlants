@@ -497,7 +497,9 @@ calculateTransitions <- function(appIndTable,
   transFilterDF <- transFilterDF %>%
     dplyr::group_by(individualID) %>%
     dplyr::arrange(year, .by_group = TRUE) %>%
-    dplyr::group_modify(~ flagDiameterIncrements(.x, threshold = 3.5, flaggedColumn = "incrementFlag")) %>%
+    dplyr::group_modify(~ flagDiameterIncrements(.x, 
+                                                 threshold = 3.5, 
+                                                 flaggedColumn = "incrementFlag")) %>%
     dplyr::relocate("individualID", .before = "growthForm") %>%
     dplyr::relocate("incrementFlag", .after = "recruitFlag")
   

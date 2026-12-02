@@ -1,6 +1,20 @@
 ### Scratchpad for estimateWoodMass and estimateWoodProd dev ####
 
 
+### Flagging stemDiameter anomalies: Testing model and rate based approach
+test <- flaggedDF %>%
+  dplyr::group_by(individualID) %>%
+  dplyr::group_modify(~ flag_stem_outliers(df = .x,
+                                           time_col = "estimatedDate",
+                                           value_col = "stemDiameter",
+                                           flag_col = "testFlag",
+                                           combine = "intersect",
+                                           max_drop = 2,
+                                           min_keep = 3)) %>%
+  dplyr::relocate("testFlag", .before = "incrementFlag") %>%
+  dplyr::relocate("individualID", .after = "liveDeadStatus")
+
+
 ### Records with estimatedStemDiameter populated year before "recruitment" getting corrected by predictStemDiameter function
 
 ##  BART example: NEON.PLA.D01.BART.00102B
