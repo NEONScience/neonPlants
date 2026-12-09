@@ -19,7 +19,7 @@ Bug reports and feature requests should be posted to the <a href="https://github
 Usage
 -----
 
-Documentation is in development. 
+Documentation is in development. Existing documentation is available in the [neonPlants Wiki](https://github.com/NEONScience/neonPlants/wiki)
 
 If you encounter problems with code in this repository, feel free to post an issue.
 
